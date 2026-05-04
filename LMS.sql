@@ -4,6 +4,7 @@ USE `lms`;
 DROP TABLE IF EXISTS `users`;
 DROP TABLE IF EXISTS `courses`;
 DROP TABLE IF EXISTS `enrollments`;
+DROP TABLE IF EXISTS `announcements`;
 
 CREATE TABLE IF NOT EXISTS users (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
@@ -16,14 +17,14 @@ CREATE TABLE IF NOT EXISTS users (
     `type` ENUM('student', 'faculty') NOT NULL
 );
 
-CREATE TABLE courses (
+CREATE TABLE IF NOT EXISTS courses (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
     `name` VARCHAR(255) NOT NULL,
     `section` VARCHAR(255) NOT NULL,
     `code` VARCHAR(255) NOT NULL UNIQUE
 );
 
-CREATE TABLE enrollments (
+CREATE TABLE IF NOT EXISTS enrollments (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
     course_id INT NOT NULL,
@@ -31,7 +32,7 @@ CREATE TABLE enrollments (
     FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE
 );
 
-CREATE TABLE announcements (
+CREATE TABLE IF NOT EXISTS announcements (
     id INT AUTO_INCREMENT PRIMARY KEY,
     course_id INT NOT NULL,
     content TEXT NOT NULL,
